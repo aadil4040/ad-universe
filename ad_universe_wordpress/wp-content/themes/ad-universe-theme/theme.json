@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "1200px",
+      "wideSize": "1320px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "slate-top", "color": "#52799c", "name": "AD Slate Top" },
+        { "slug": "slate-mid", "color": "#385979", "name": "AD Slate Mid" },
+        { "slug": "slate-deep", "color": "#20374e", "name": "AD Deep Navy" },
+        { "slug": "pure-white", "color": "#ffffff", "name": "Pure White" },
+        { "slug": "soft-card", "color": "#f4f6f9", "name": "Soft Card Surface" },
+        { "slug": "ink-main", "color": "#101924", "name": "Midnight Ink" },
+        { "slug": "ink-muted", "color": "#64748b", "name": "Slate Muted" },
+        { "slug": "pill-dark", "color": "#0f1722", "name": "Pill Dark" },
+        { "slug": "sapphire", "color": "#2563eb", "name": "Royal Sapphire" },
+        { "slug": "cyan-glow", "color": "#38bdf8", "name": "Cyan Glow" },
+        { "slug": "copper-amber", "color": "#f59e0b", "name": "Copper Amber" },
+        { "slug": "crimson-red", "color": "#e31f2b", "name": "AD Crimson" }
+      ]
+    },
+    "typography": {
+      "fluid": true,
+      "fontFamilies": [
+        {
+          "fontFamily": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+          "slug": "jakarta",
+          "name": "Plus Jakarta Sans"
+        },
+        {
+          "fontFamily": "'Orbitron', sans-serif",
+          "slug": "orbitron",
+          "name": "Orbitron Display"
+        },
+        {
+          "fontFamily": "'Rajdhani', sans-serif",
+          "slug": "rajdhani",
+          "name": "Rajdhani Tech"
+        }
+      ]
+    },
+    "spacing": {
+      "units": [ "px", "em", "rem", "%" ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#20374e",
+      "text": "#ffffff"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--jakarta)",
+      "lineHeight": "1.6"
+    },
+    "elements": {
+      "button": {
+        "border": { "radius": "999px" },
+        "color": {
+          "background": "#0f1722",
+          "text": "#ffffff"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+openapi: 3.1.0
+info:
+  title: TITAN Control Plane API
+  version: 1.0.0
+  description: Initial V1 API contract. Implement OIDC and authorization before exposing mutation routes.
+servers:
+  - url: http://127.0.0.1:8000/api/v1
+security:
+  - bearerAuth: []
+paths:
+  /projects:
+    get:
+      summary: List projects visible to the caller
+      parameters:
+        - in: query
+          name: status
+          schema: {type: string}
+        - in: query
+          name: limit
+          schema: {type: integer, minimum: 1, maximum: 100, default: 50}
+        - in: query
+          name: cursor
+          schema: {type: string}
+      responses:
+        "200":
+          description: Project page
+    post:
+      summary: Create a project
+      operationId: createProject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ProjectCreate"}
+      responses:
+        "201":
+          description: Created
+        "401": {description: Unauthenticated}
+        "403": {description: Insufficient permission}
+  /projects/{project_id}:
+    get:
+      summary: Get project
+      parameters:
+        - $ref: "#/components/parameters/ProjectId"
+      responses:
+        "200": {description: Project}
+        "404": {description: Not found or not visible}
+  /projects/{project_id}/tasks:
+    post:
+      summary: Create a task
+      parameters:
+        - $ref: "#/components/parameters/ProjectId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/TaskCreate"}
+      responses:
+        "201": {description: Task created}
+        "403": {description: Forbidden}
+  /tasks/{task_id}/dispatch:
+    post:
+      summary: Queue a task for workflow execution
+      parameters:
+        - in: path
+          name: task_id
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        "202": {description: Queued}
+        "409": {description: Prerequisites not satisfied}
+  /approvals:
+    get:
+      summary: List approvals
+      parameters:
+        - in: query
+          name: status
+          schema: {type: string, enum: [pending, approved, rejected, expired]}
+      responses:
+        "200": {description: Approval list}
+  /approvals/{approval_id}/decision:
+    post:
+      summary: Decide an action-bound approval
+      parameters:
+        - in: path
+          name: approval_id
+          required: true
+          schema: {type: string, format: uuid}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/ApprovalDecision"}
+      responses:
+        "200": {description: Decision recorded}
+        "409": {description: Expired, consumed or action digest mismatch}
+  /agents:
+    get:
+      summary: List configured specialist agents
+      responses:
+        "200": {description: Agent registry}
+  /health/live:
+    get:
+      security: []
+      summary: Liveness probe
+      responses:
+        "200": {description: Alive}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    ProjectId:
+      in: path
+      name: project_id
+      required: true
+      schema: {type: string, format: uuid}
+  schemas:
+    ProjectCreate:
+      type: object
+      required: [code, name, project_type]
+      properties:
+        code: {type: string, maxLength: 40}
+        name: {type: string, maxLength: 200}
+        description: {type: string}
+        project_type:
+          type: string
+          enum: [client_service, internal_product, platform]
+        client_id: {type: [string, "null"], format: uuid}
+        priority:
+          type: string
+          enum: [low, normal, high, critical]
+    TaskCreate:
+      type: object
+      required: [title, task_type, acceptance_criteria]
+      properties:
+        title: {type: string, maxLength: 240}
+        description: {type: string}
+        task_type: {type: string}
+        assigned_agent_code: {type: string}
+        priority: {type: string, enum: [low, normal, high, critical]}
+        acceptance_criteria:
+          type: array
+          items: {type: string}
+        input_payload: {type: object}
+    ApprovalDecision:
+      type: object
+      required: [decision, expected_action_digest]
+      properties:
+        decision: {type: string, enum: [approve, reject]}
+        comment: {type: string, maxLength: 2000}
+        expected_action_digest:
+          type: string
+          pattern: "^[a-fA-F0-9]{64}$"

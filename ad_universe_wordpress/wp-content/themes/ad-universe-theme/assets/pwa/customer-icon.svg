@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AD Care Customer App">
+  <defs>
+    <linearGradient id="adCustBg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#c15a38"/>
+      <stop offset="72%" stop-color="#953b22"/>
+      <stop offset="100%" stop-color="#44221b"/>
+    </linearGradient>
+  </defs>
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#adCustBg)"/>
+  <circle cx="256" cy="226" r="168" fill="#fff4ea" fill-opacity="0.12"/>
+  <path d="M118 176 L256 82 L394 176" fill="none" stroke="#fffdfb" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+  <path d="M170 296 L225 184 L268 296 M189 258 L249 258 M274 296 V184 H316 C352 184 374 206 374 240 C374 274 352 296 316 296 Z" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="378" cy="378" r="54" fill="#fffdfb"/>
+  <path d="M378 342 C378 342 352 372 352 390 A26 26 0 0 0 404 390 C404 372 378 342 378 342 Z" fill="#0e7490"/>
+  <circle cx="369" cy="390" r="6" fill="#ffffff" fill-opacity="0.82"/>
+</svg>

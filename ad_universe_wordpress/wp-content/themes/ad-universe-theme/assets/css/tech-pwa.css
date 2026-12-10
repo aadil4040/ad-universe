@@ -1,0 +1,428 @@
+/* ==========================================================================
+   AD Field — Dedicated Technician Mobile PWA (Vigor Mobile UX + AD Universe Brand)
+   Desktop: Centered 440px native phone shell | Mobile (<768px): Full-screen PWA
+   Transparent Mascot PNG Badge | Stealth Duty & Silent GPS | Step-by-Step Job Flow
+   ========================================================================== */
+
+/* Transparent Technician Emblem PNG (Zero Box / Zero Solid Background Wrapper) */
+.ad-tech-logo-img {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0;
+  border: 0 !important;
+  object-fit: contain;
+  display: block;
+  flex: none;
+  filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.16));
+}
+
+.ad-tech-splash-emblem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 18px auto 14px;
+  background: transparent !important;
+}
+
+.ad-tech-splash-logo {
+  width: 168px;
+  height: 168px;
+  object-fit: contain;
+  filter: drop-shadow(0 16px 34px rgba(15, 60, 120, 0.22));
+}
+
+.ad-tech-login-emblem-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--ad-cust-card);
+  border: 1px solid var(--ad-cust-line);
+  margin-bottom: 16px;
+}
+
+/* Duty Card (Stealth Start Duty / Punch In + Side Punch Out) */
+.ad-tech-duty-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ad-tech-duty-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 6px;
+  flex: none;
+  background: var(--ad-cust-muted);
+  opacity: 0.45;
+}
+
+.ad-tech-duty-dot.is-online {
+  background: #16a34a;
+  opacity: 1;
+  box-shadow: 0 0 0 6px rgba(22, 163, 74, 0.18);
+}
+
+.ad-tech-duty-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ad-tech-duty-actions .ad-tech-punch-btn {
+  flex: 1 1 160px;
+  padding: 12px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.ad-tech-duty-actions .ad-tech-punch-btn.is-active {
+  background: linear-gradient(155deg, #1b6e39 0%, #15803d 100%) !important;
+}
+
+.ad-tech-duty-actions .ad-tech-punchout-btn {
+  flex: 0 0 auto;
+  padding: 12px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* 3-Tile Touch KPI Strip */
+.ad-tech-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ad-tech-kpi-tile {
+  background: var(--ad-cust-card);
+  border: 1px solid var(--ad-cust-line);
+  border-radius: 18px;
+  padding: 11px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.ad-tech-kpi-tile span {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ad-cust-muted);
+}
+
+.ad-tech-kpi-tile strong {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ad-cust-ink);
+}
+
+.ad-tech-kpi-tile.is-good strong {
+  color: var(--ad-cust-green);
+}
+
+/* Assigned Queue Header & Cards */
+.ad-tech-feed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ad-tech-bulk-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ad-tech-chk-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ad-tech-mobile-cards {
+  display: grid;
+  gap: 10px;
+}
+
+.ad-tech-job-card {
+  border-radius: 18px;
+  padding: 13px;
+  background: var(--ad-cust-soft);
+  border: 1.5px solid var(--ad-cust-line);
+}
+
+.ad-tech-job-card.is-unlocked {
+  background: var(--ad-cust-card);
+  border-color: rgba(181, 81, 50, 0.42);
+}
+
+.ad-tech-job-card.is-done-today {
+  background: var(--ad-cust-green-soft);
+  border-color: rgba(27, 110, 57, 0.25);
+}
+
+.ad-tech-job-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ad-tech-job-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ad-cust-ink);
+}
+
+.ad-tech-job-title span {
+  font-weight: 600;
+  color: var(--ad-cust-muted);
+}
+
+.ad-tech-job-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ad-cust-muted);
+  margin: 5px 0;
+}
+
+.ad-tech-job-desc {
+  margin: 4px 0 8px;
+  font-size: 12.5px;
+  color: var(--ad-cust-ink);
+  line-height: 1.4;
+}
+
+.ad-tech-unlocked-info {
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--ad-cust-soft);
+  font-size: 12.5px;
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.ad-tech-tel-link {
+  color: var(--ad-cust-accent);
+  text-decoration: underline;
+}
+
+.ad-tech-locked-hint {
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(181, 81, 50, 0.08);
+  color: var(--ad-cust-accent-2);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+html[data-theme="dark"] .ad-tech-locked-hint {
+  background: rgba(223, 109, 72, 0.16);
+  color: #fed7aa;
+}
+
+.ad-tech-card-btn-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ad-cust-primary-btn.is-compact {
+  padding: 10px 14px;
+  font-size: 13px;
+  border-radius: 14px;
+}
+
+/* Technician Stock & Approval Rows */
+.ad-tech-stock-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--ad-cust-soft);
+  border: 1px solid var(--ad-cust-line);
+}
+
+.ad-tech-stock-item small.ad-cust-muted {
+  display: block;
+  margin-top: 2px;
+}
+
+.ad-tech-stock-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ad-cust-muted);
+}
+
+.ad-tech-pend-tag {
+  color: var(--ad-cust-accent);
+}
+
+.ad-tech-stock-qty {
+  min-width: 58px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  text-align: center;
+  background: var(--ad-cust-green-soft);
+  color: var(--ad-cust-green);
+  display: flex;
+  flex-direction: column;
+  flex: none;
+}
+
+.ad-tech-stock-qty.is-zero {
+  background: rgba(185, 28, 28, 0.1);
+  color: var(--ad-cust-red);
+}
+
+.ad-tech-stock-qty strong {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ad-tech-stock-qty small {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ad-tech-part-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--ad-cust-soft);
+  border: 1px solid var(--ad-cust-line);
+  font-size: 12.5px;
+}
+
+.ad-tech-profile-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ad-tech-profile-pills span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--ad-cust-soft);
+  border: 1px solid var(--ad-cust-line);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ad-cust-ink);
+}
+
+/* Job Workflow Stepper Dialog Polish */
+.ad-tech-step-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ad-tech-step-pill {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--ad-cust-soft);
+  color: var(--ad-cust-muted);
+  border: 1px solid var(--ad-cust-line);
+}
+
+.ad-tech-step-pill.is-active {
+  background: rgba(181, 81, 50, 0.14);
+  color: var(--ad-cust-accent);
+  border-color: var(--ad-cust-accent);
+}
+
+.ad-tech-step-pill.is-done {
+  background: var(--ad-cust-green-soft);
+  color: var(--ad-cust-green);
+  border-color: rgba(27, 110, 57, 0.35);
+}
+
+.ad-tech-step-box {
+  margin-bottom: 12px;
+  border-radius: 16px !important;
+}
+
+.ad-tech-step-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 800;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.ad-tech-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.ad-tech-qr-flex {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 767px) {
+  .ad-tech-job-dialog {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    margin: auto 0 0 0 !important;
+    border-radius: 24px 24px 0 0 !important;
+    max-height: 92dvh !important;
+  }
+}
+
+/* Crisp Rounded Multi-Line Toast Pill on Both PWAs */
+.ad-customer-pwa-body .clean-toast-box .clean-toast {
+  border-radius: 16px !important;
+  max-width: min(380px, 92vw);
+  padding: 10px 16px;
+  line-height: 1.35;
+  text-align: center;
+}

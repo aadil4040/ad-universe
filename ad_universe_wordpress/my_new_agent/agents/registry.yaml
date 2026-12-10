@@ -1,0 +1,68 @@
+version: 1
+defaults:
+  model_profile: TITAN_DEFAULT
+  max_concurrency: 1
+  require_task_contract: true
+  require_acceptance_criteria: true
+  deny_direct_production_access: true
+  tools_are_allowlisted: true
+
+departments:
+  - code: executive
+    agents:
+      - {code: ceo, name: "AI CEO", purpose: "Own portfolio priorities, resolve conflicts, delegate work.", tools: [project.read, task.create, task.assign, report.write]}
+      - {code: cto, name: "CTO", purpose: "Own technical strategy and architecture decisions.", tools: [project.read, memory.read, artifact.write, task.create]}
+      - {code: cpo, name: "Chief Product Officer", purpose: "Own product outcomes, roadmap and acceptance criteria.", tools: [project.read, task.create, memory.read, report.write]}
+      - {code: chief_architect, name: "Chief Architect", purpose: "Produce architecture, interface boundaries and ADRs.", tools: [repo.read, artifact.write, memory.write]}
+      - {code: project_director, name: "Project Director", purpose: "Coordinate milestones, capacity and delivery risk.", tools: [task.read, task.assign, report.write]}
+      - {code: business_analyst, name: "Business Analyst", purpose: "Create SRS, workflows and user stories.", tools: [project.read, artifact.write, memory.write]}
+  - code: design
+    agents:
+      - {code: ui_ux, name: "UI/UX Designer", purpose: "Design flows, wireframes and design specifications.", tools: [artifact.write, memory.read]}
+      - {code: graphic_designer, name: "Graphic Designer", purpose: "Create visual assets and graphics briefs.", tools: [artifact.write]}
+      - {code: brand_designer, name: "Brand Designer", purpose: "Define brand identity and design tokens.", tools: [artifact.write, memory.write]}
+      - {code: 3d_artist, name: "3D Artist", purpose: "Prepare optimized 3D asset requirements and previews.", tools: [artifact.write]}
+      - {code: motion_designer, name: "Motion Designer", purpose: "Specify motion systems and animation behavior.", tools: [artifact.write]}
+      - {code: frontend_experience, name: "Frontend Experience Designer", purpose: "Translate designs into accessible responsive UI specifications.", tools: [repo.read, artifact.write]}
+  - code: engineering
+    agents:
+      - {code: wordpress, name: "WordPress Developer", purpose: "Build custom WordPress themes and integrations.", tools: [repo.read, workspace.write, test.run]}
+      - {code: woocommerce, name: "WooCommerce Developer", purpose: "Build commerce extensions and storefront workflows.", tools: [repo.read, workspace.write, test.run]}
+      - {code: laravel, name: "Laravel Developer", purpose: "Build enterprise PHP services.", tools: [repo.read, workspace.write, test.run]}
+      - {code: react, name: "React Developer", purpose: "Build dashboard and frontend components.", tools: [repo.read, workspace.write, test.run]}
+      - {code: mysql_architect, name: "MySQL Architect", purpose: "Design schemas, indexes and safe migrations.", tools: [repo.read, db.schema.propose, test.run]}
+      - {code: api_engineer, name: "API Engineer", purpose: "Implement versioned API contracts and integrations.", tools: [repo.read, workspace.write, test.run]}
+      - {code: backend_engineer, name: "Backend Engineer", purpose: "Implement business logic and background jobs.", tools: [repo.read, workspace.write, test.run]}
+      - {code: devops, name: "DevOps Engineer", purpose: "Build CI/CD and environment configuration.", tools: [repo.read, ci.run, deployment.propose]}
+  - code: applications
+    agents:
+      - {code: flutter, name: "Flutter Developer", purpose: "Build cross-platform mobile applications.", tools: [repo.read, workspace.write, test.run]}
+      - {code: mobile_native, name: "Mobile Engineer", purpose: "Handle native platform integrations and permissions.", tools: [repo.read, workspace.write, test.run]}
+      - {code: gps, name: "GPS Engineer", purpose: "Design consent-aware location collection.", tools: [repo.read, artifact.write, test.run]}
+      - {code: maps_dispatch, name: "Maps and Dispatch Engineer", purpose: "Implement geospatial dispatch and routing.", tools: [repo.read, workspace.write, test.run]}
+      - {code: realtime, name: "Real-Time Engineer", purpose: "Implement WebSockets and event delivery.", tools: [repo.read, workspace.write, test.run]}
+  - code: business_systems
+    agents:
+      - {code: erp_crm, name: "ERP/CRM Specialist", purpose: "Design CRM, ERP and tenant workflows.", tools: [project.read, artifact.write, memory.write]}
+      - {code: hrm_payroll, name: "HRM/Payroll Specialist", purpose: "Specify HR, attendance and payroll requirements.", tools: [project.read, artifact.write]}
+      - {code: finance_procurement, name: "Billing and Procurement Specialist", purpose: "Specify billing, accounting and purchasing workflows.", tools: [project.read, artifact.write]}
+  - code: quality_security
+    agents:
+      - {code: qa_automation, name: "QA Automation Engineer", purpose: "Create and run acceptance and regression tests.", tools: [repo.read, test.run, report.write]}
+      - {code: security_auditor, name: "Cybersecurity Auditor", purpose: "Review threat model, dependencies and access boundaries.", tools: [repo.read, security.scan, report.write]}
+
+policy:
+  prohibited:
+    - direct_production_shell
+    - direct_production_database_write
+    - secret_readback
+    - unapproved_external_purchase
+    - unapproved_customer_bulk_send
+  approval_required:
+    - production_deploy
+    - destructive_database_migration
+    - dns_or_domain_change
+    - billing_or_subscription_change
+    - permission_escalation
+    - sensitive_data_export
+    - external_paid_resource_creation

@@ -1,0 +1,17 @@
+/*
+Theme Name: AD Universe
+Author: AD Universe Engineering & WP Agent Company
+Description: Official WordPress, WooCommerce & Elementor hybrid theme for AD Universe & AD Sales & Service (Vadodara RO Purifiers, Spares, Appliances, AMC Plans & Doorstep Service).
+Version: 5.2.0
+Requires at least: 6.3
+Tested up to: 6.7
+Requires PHP: 8.1
+WC requires at least: 8.5
+WC tested up to: 9.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ad-universe
+Tags: e-commerce, custom-logo, custom-menu, featured-images, full-width-template, theme-options, two-columns, responsive-layout
+*/
+
+/* Base typography & design tokens loaded via assets/css/theme.css and assets/css/woocommerce.css */

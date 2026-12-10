@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="AD Field Technician App">
+  <defs>
+    <linearGradient id="adTechBg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#0f3c78"/>
+      <stop offset="55%" stop-color="#1d5cb3"/>
+      <stop offset="100%" stop-color="#b55132"/>
+    </linearGradient>
+    <linearGradient id="adTechSteel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="244" fill="url(#adTechSteel)"/>
+  <circle cx="256" cy="256" r="222" fill="url(#adTechBg)"/>
+  <circle cx="256" cy="256" r="154" fill="#faf6f1"/>
+  <path d="M168 310 L224 196 L268 310 M188 272 L248 272 M276 310 V196 H318 C354 196 376 218 376 253 C376 288 354 310 318 310 Z" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="384" cy="384" r="56" fill="#b55132" stroke="#faf6f1" stroke-width="10"/>
+  <path d="M366 384 L380 398 L406 368" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
